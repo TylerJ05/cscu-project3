@@ -1,18 +1,21 @@
 services:
   dotnet-api:
     build: ./dotnet-api
+    image: tylerj05/p3-dotnet-api:latest
     container_name: dotnet-api
     networks:
       - polyglot-net
 
   go-api:
     build: ./go-api
+    image: tylerj05/p3-go-api:latest
     container_name: go-api
     networks:
       - polyglot-net
 
   frontend:
     build: ./frontend
+    image: tylerj05/p3-frontend:latest
     container_name: frontend
     environment:
       - DOTNET_API_URL=http://dotnet-api:8080
@@ -25,6 +28,7 @@ services:
 
   nginx:
     build: ./nginx
+    image: tylerj05/p3-nginx:latest
     container_name: nginx
     ports:
       - "80:80"
