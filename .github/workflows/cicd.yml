@@ -32,6 +32,8 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: self-hosted
+    env:
+      DOCKER_DEFAULT_PLATFORM: linux/amd64
     steps:
       - uses: actions/checkout@v4
       - run: |
