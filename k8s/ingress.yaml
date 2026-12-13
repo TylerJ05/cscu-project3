@@ -1,0 +1,43 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 5000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /api/$2
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/dotnet(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: dotnet-api
+                port:
+                  number: 8080
+          - path: /api/go(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: go-api
+                port:
+                  number: 9090
