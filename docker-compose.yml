@@ -1,0 +1,30 @@
+services:
+  dotnet-api:
+    build: ./dotnet-api
+    container_name: dotnet-api
+    networks:
+      - polyglot-net
+
+  go-api:
+    build: ./go-api
+    container_name: go-api
+    networks:
+      - polyglot-net
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5000:5000"
+    environment:
+      - DOTNET_API_URL=http://dotnet-api:8080
+      - GO_API_URL=http://go-api:9090
+    depends_on:
+      - dotnet-api
+      - go-api
+    networks:
+      - polyglot-net
+
+networks:
+  polyglot-net:
+    name: polyglot-net
