@@ -3,15 +3,19 @@ services:
     build: ./dotnet-api
     image: tylerj05/p3-dotnet-api:latest
     container_name: dotnet-api
-    networks:
-      - polyglot-net
+    networks: [polyglot-net]
 
   go-api:
     build: ./go-api
     image: tylerj05/p3-go-api:latest
     container_name: go-api
-    networks:
-      - polyglot-net
+    networks: [polyglot-net]
+
+  go-api-2:
+    build: ./go-api
+    image: tylerj05/p3-go-api:latest
+    container_name: go-api-2
+    networks: [polyglot-net]
 
   frontend:
     build: ./frontend
@@ -20,24 +24,16 @@ services:
     environment:
       - DOTNET_API_URL=http://dotnet-api:8080
       - GO_API_URL=http://go-api:9090
-    depends_on:
-      - dotnet-api
-      - go-api
-    networks:
-      - polyglot-net
+    depends_on: [dotnet-api, go-api]
+    networks: [polyglot-net]
 
   nginx:
     build: ./nginx
     image: tylerj05/p3-nginx:latest
     container_name: nginx
-    ports:
-      - "80:80"
-    depends_on:
-      - frontend
-      - dotnet-api
-      - go-api
-    networks:
-      - polyglot-net
+    ports: ["80:80"]
+    depends_on: [frontend, dotnet-api, go-api, go-api-2]
+    networks: [polyglot-net]
 
 networks:
   polyglot-net:
